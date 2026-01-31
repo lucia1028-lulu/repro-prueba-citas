@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* ================= RESET ================= */
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem; /* tamaño base más pequeño */
+}
+
+/* ================= CONTENEDOR ================= */
+.citas-container {
+  max-width: 1200px;
+  margin: 20px auto 40px;
+  background: white;
+  padding: 20px 22px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* ================= TÍTULO ================= */
+.titulo {
+  font-size: 1.4rem; /* antes 1.8rem */
+  font-weight: 700;
+  color: #1e3a8a;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+/* ================= BUSCADOR PRINCIPAL ================= */
+.buscador-agregar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.buscador-agregar input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  font-size: 0.8rem;
+}
+
+.buscador-agregar button {
+  background: #1e3a8a;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+}
+
+.buscador-agregar button:hover {
+  background: #4338ca;
+}
+
+/* ================= TABLA ================= */
+.tabla-citas {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 0.8rem;
+}
+
+.tabla-citas th {
+  background: #1e3a8a;
+  color: white;
+  padding: 10px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.tabla-citas td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tabla-citas tr:hover td {
+  background: #eef2ff;
+}
+
+/* ================= BOTONES DE ACCIÓN ================= */
+.tabla-citas button {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%; /* círculo */
+  border: none;
+  cursor: pointer;
+  margin-right: 4px;
+  transition: all 0.2s;
+}
+
+.tabla-citas button:first-child {
+  background: #2563eb;
+  color: white;
+}
+
+.tabla-citas button:first-child:hover {
+  background: #1d4ed8;
+}
+
+.tabla-citas button:last-child {
+  background: #ef4444;
+  color: white;
+}
+
+.tabla-citas button:last-child:hover {
+  background: #dc2626;
+}
+
+/* ================= MODAL ================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal {
+  background: white;
+  width: 750px;
+  max-width: 95%;
+  padding: 18px 22px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.modal h3 {
+  font-size: 1.2rem;
+  color: #1e3a8a;
+  font-weight: 700;
+}
+
+/* ================= BUSCADORES EN FILA ================= */
+.modal-buscadores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.modal-section {
+  background: #f8fafc;
+  padding: 10px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modal-section label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.dni-buscar-container {
+  display: flex;
+  gap: 6px;
+}
+
+.dni-buscar-container input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.8rem;
+}
+
+.btn-buscar {
+  background: #1e3a8a;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  transition: background 0.2s;
+}
+
+.btn-buscar:hover {
+  background: #4338ca;
+}
+
+/* ================= RESULTADO COMPACTO ================= */
+.persona-card {
+  background: #e0e7ff;
+  border-left: 4px solid #2563eb;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.persona-label {
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  color: #1e3a8a;
+  font-weight: 600;
+}
+
+.persona-card strong {
+  color: #1e3a8a;
+}
+
+/* ================= DATOS DE CITA ================= */
+.modal-section input[type="date"],
+.modal-section input[type="time"],
+.modal-section input[type="text"] {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.8rem;
+}
+
+/* ================= BOTONES DEL MODAL ================= */
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.modal-buttons button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.8rem;
+  transition: all 0.15s ease;
+}
+
+.modal-buttons button:first-child {
+  background: #6b7280;
+  color: white;
+}
+
+.modal-buttons button:last-child {
+  background: #1e3a8a;
+  color: white;
+}
+
+.modal-buttons button:hover {
+  transform: translateY(-1px);
+}
+
+/* ================= NOTIFICACIÓN ================= */
+.notificacion {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  color: white;
+  font-weight: 600;
+  font-size: 0.8rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.notificacion.success {
+  background: #1e3a8a;
+}
+
+.notificacion.error {
+  background: #ef4444;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 700px) {
+  .modal {
+    width: 95%;
+  }
+
+  .modal-buscadores {
+    grid-template-columns: 1fr;
+  }
+
+  .buscador-agregar {
+    flex-direction: column;
+  }
+}
+
+.lista-abogados {
+  border: 1px solid #ccc;
+  max-height: 130px;
+  overflow-y: auto;
+  margin-top: 5px;
+  padding: 4px;
+  background: #f9f9f9;
+}
+
+.lista-abogados ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lista-abogados li {
+  padding: 4px 6px;
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+
+.lista-abogados li:hover {
+  background-color: #e0e0e0;
+}

@@ -1,0 +1,111 @@
+.inicio-container {
+  margin-left: 1.5rem;   /* un poco más que el sidebar */
+  padding: 2rem 2.5rem;   /* aire lateral */
+  background-color: #ffffff; /* fondo blanco como Usuarios */
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+}
+
+.inicio-titulo {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  color: #1f2937;
+}
+
+/* CARDS */
+.inicio-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.inicio-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s;
+}
+
+.inicio-card:hover {
+  transform: translateY(-5px);
+}
+
+.card-icon {
+  font-size: 2rem;
+  background: #e5f6ed;
+  color: #16a34a;
+  padding: 0.8rem;
+  border-radius: 50%;
+}
+
+.card-label {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.inicio-card h3 {
+  font-size: 1.5rem;
+  color: #111827;
+}
+
+/* TABLA */
+.inicio-tabla-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  padding: 1.5rem;
+}
+
+.tabla-titulo {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  background: #374151;
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+}
+
+.inicio-tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.inicio-tabla th,
+.inicio-tabla td {
+  padding: 0.75rem;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.inicio-tabla thead {
+  background: #f3f4f6;
+}
+
+.inicio-tabla tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* ESTADOS */
+.estado {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.estado.proceso {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.estado.archivado {
+  background: #fee2e2;
+  color: #991b1b;
+}

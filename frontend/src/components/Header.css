@@ -1,0 +1,104 @@
+/* Tipografía moderna */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+.header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 68px;
+  padding: 0 40px;
+  background-color: #0f1c3c;   /* azul oscuro */
+  color: #fff;
+  border-bottom: 2px solid #1450a0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  font-family: 'Poppins', sans-serif;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.profile-dropdown {
+  position: relative;
+}
+
+.profile-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 100px;
+  transition: background 0.2s ease;
+}
+.profile-button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.profile-icon {
+  font-size: 1.3rem;
+  color: #fff;
+}
+
+.profile-name {
+  font-size: 0.95rem;
+}
+
+/* Dropdown */
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 110%; 
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  overflow: hidden;
+  z-index: 200;
+  padding: 5px 0;
+}
+
+.dropdown-menu button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: none;
+  border: none;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  font-weight: 500;
+  color: #333;
+  font-size: 0.95rem;
+  border-left: 4px solid transparent;
+  transition: background 0.2s ease, color 0.2s ease; /* solo las demás opciones tendrán transición */
+}
+
+/* Hover general */
+.dropdown-menu button:hover:not(.logout-button) {
+  background-color: #f5f5f5;
+  color: #0f1c3c;
+  border-left: 4px solid #0f1c3c;
+}
+
+/* Cerrar sesión: solo hover rojo, sin movimiento */
+.logout-button {
+  color: #c00;
+  transition: none; /* sin animación */
+}
+
+
+.logout-icon {
+  font-size: 1rem;
+}

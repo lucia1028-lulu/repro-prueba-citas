@@ -1,0 +1,442 @@
+/* Tipografía */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Contenedor principal */
+.usuarios-container {
+  max-width: 1100px;
+  margin: 20px auto 40px;
+  font-family: 'Poppins', sans-serif;
+  background-color: #ffffff;
+  padding: 25px 30px;
+  border-radius: 12px;
+  box-shadow: none; /* ⬅️ SIN SOMBRA */
+}
+
+/* Título */
+.titulo-usuarios {
+  text-align: left;
+  margin-bottom: 25px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+/* Buscador + agregar */
+.buscador-agregar-usuarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.input-buscar-usuarios {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+  background: #f8fafc; /* ⬅️ Igual que perfiles */
+}
+
+.input-buscar-usuarios:focus {
+  border-color: #1e3a8a;
+  box-shadow: 0 0 0 2px rgba(30,58,138,0.1);
+  outline: none;
+}
+
+/* Botones principales */
+.btn-agregar-usuario,
+.btn-editar-usuario,
+.btn-eliminar-usuario,
+.btn-cancelar-usuario,
+.btn-guardar-usuario,
+.btn-buscar-persona {
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  background: transparent;
+  border: 1px solid #1e3a8a;
+  color: #1e3a8a;
+  transition: all 0.2s;
+}
+
+.btn-agregar-usuario:hover,
+.btn-guardar-usuario:hover,
+.btn-buscar-persona:hover {
+  background: #1e3a8a;
+  color: white;
+}
+
+.btn-editar-usuario:hover { background: #2563eb; color: white; }
+.btn-eliminar-usuario:hover { background: #ef4444; color: white; }
+.btn-cancelar-usuario:hover { background: #6b7280; color: white; }
+
+/* Tabla */
+.tabla-usuarios {
+  width: 100%;
+  border-collapse: collapse; /* ⬅️ Igual que perfiles */
+  margin-top: 10px;
+  border-radius: 12px;
+  overflow: hidden; /* ⬅️ Para esquinas redondeadas */
+}
+.tabla-usuarios th,
+.tabla-usuarios td {
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 0.95rem;
+  border-bottom: 1px solid #e5e7eb; /* ⬅️ Igual que perfiles */
+  background: white;
+}
+.tabla-usuarios th {
+  background-color: #1e3a8a;
+  color: white;
+  font-weight: 600;
+}
+
+.tabla-usuarios tr:hover td { background-color: #e0e7ff; }
+.tabla-usuarios tr.inactivo td { color: #9ca3af; font-style: italic; }
+
+.sin-usuarios {
+  text-align: center;
+  color: #6b7280;
+  padding: 10px;
+}
+
+/* Modal */
+.modal-overlay-usuarios {
+  position: fixed;
+  top:0; left:0; right:0; bottom:0;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease forwards;
+  z-index: 999;
+}
+
+.modal-usuarios {
+  background: white;
+  padding: 25px 30px;
+  border-radius: 12px;
+  width: 450px;
+  max-width: 95%;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  animation: slideDown 0.3s ease forwards;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-usuarios input,
+.modal-usuarios select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.modal-usuarios input:focus,
+.modal-usuarios select:focus {
+  border-color: #1e3a8a;
+  box-shadow: 0 0 0 2px rgba(30,58,138,0.1);
+  outline: none;
+}
+
+/* Contenedor DNI + botón buscar */
+.dni-buscar-container {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-buscar-persona {
+  flex-shrink: 0;
+}
+
+/* Nombre de la persona al costado */
+.nombre-persona {
+  font-weight: 600;
+  color: #2563eb;
+  margin-top: 2px;
+  font-size: 0.95rem;
+}
+
+/* Modal botones */
+.modal-buttons-usuarios {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Animaciones */
+@keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+@keyframes slideDown { from { transform: translateY(-20px); opacity:0 } to { transform: translateY(0); opacity:1 } }
+
+/* Notificación */
+.notificacion-usuario {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  animation: fadeIn 0.3s ease forwards;
+  z-index: 1000;
+}
+
+.notificacion-usuario.success { background: #1e3a8a; }
+.notificacion-usuario.error { background: #ef4444; }
+/* ===== Modal mejorado ===== */
+.modal-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 10px;
+}
+
+/* Secciones internas */
+.modal-section {
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* Labels */
+.modal-section label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+/* Hint contraseña */
+.password-hint {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* Tarjeta persona encontrada */
+.persona-card {
+  background: #e0e7ff;
+  border-left: 4px solid #2563eb;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.persona-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: #1e3a8a;
+  font-weight: 600;
+}
+
+.persona-card strong {
+  font-size: 0.95rem;
+  color: #1e3a8a;
+}
+
+/* Inputs dentro del modal */
+.modal-usuarios input,
+.modal-usuarios select {
+  background: white;
+}
+/* =========================
+   PAGINACIÓN USUARIOS
+========================= */
+.paginacion {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.paginacion span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #444;
+}
+
+.paginacion button {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  background-color: #2563eb; /* azul */
+  color: white;
+  transition: all 0.2s ease;
+}
+
+.paginacion button:hover:not(:disabled) {
+  background-color: #1e40af;
+  transform: translateY(-1px);
+}
+
+.paginacion button:disabled {
+  background-color: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
+  transform: none;
+}
+.filtros-fecha {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.filtro-fecha {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+}
+/* Texto más pequeño en la tabla */
+.tabla-usuarios th,
+.tabla-usuarios td {
+  font-size: 0.8rem;   /* antes 0.95rem */
+}
+
+/* Header un pelín más fuerte pero chico */
+.tabla-usuarios th {
+  font-size: 0.78rem;
+  letter-spacing: 0.3px; /* más limpio */
+}
+
+/* Texto secundario (estado, fechas, etc.) */
+.estado-badge,
+.tabla-usuarios td span {
+  font-size: 0.75rem;
+}
+.btn-exportar-excel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  background-color: #16a34a;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-exportar-excel svg {
+  font-size: 1rem;
+}
+
+.btn-exportar-excel:hover {
+  background-color: #15803d;
+  transform: translateY(-1px);
+}
+/* Select modernos */
+.filtro-fecha {
+  appearance: none;           /* quita estilo nativo */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 8px 36px 8px 12px;
+  font-size: 0.8rem;
+  color: #374151;
+  cursor: pointer;
+  min-width: 140px;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+}
+
+/* Hover */
+.filtro-fecha:hover {
+  border-color: #2563eb;
+}
+
+/* Focus */
+.filtro-fecha:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+/* Contenedor de filtros más elegante */
+.filtros-fecha {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Wrapper del select */
+.select-wrapper {
+  position: relative;
+}
+
+/* Select premium */
+.select-wrapper select {
+  appearance: none;
+  background: linear-gradient(145deg, #ffffff, #f9fafb);
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 9px 40px 9px 14px;
+  font-size: 0.8rem;
+  color: #111827;
+  min-width: 150px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Flecha */
+.select-wrapper::after {
+  content: "▾";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  color: #6b7280;
+  pointer-events: none;
+}
+
+/* Hover */
+.select-wrapper select:hover {
+  border-color: #2563eb;
+  background: #ffffff;
+}
+
+/* Focus */
+.select-wrapper select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Select Estado */
+.select-estado select {
+  border-left: 4px solid #16a34a;
+}
+
+/* Select Tipo */
+.select-tipo select {
+  border-left: 4px solid #2563eb;
+}
+
+/* Placeholder visual */
+.select-wrapper select option[value=""] {
+  color: #9ca3af;
+}

@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1450a0, #0f1c3c); /* gradiente moderno */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  padding: 20px;
+}
+
+/* CARD MODERNA */
+.login-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 32px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  animation: fadeIn 0.6s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.login-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.2);
+}
+
+/* LOGO */
+.login-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.login-logo img {
+  height: 90px;
+}
+
+/* TITULO */
+.login-title {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #0f1c3c; /* mismo color que perfil */
+  margin-bottom: 24px;
+}
+
+/* CAMPOS */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-field {
+  position: relative;
+}
+
+.login-field input {
+  width: 100%;
+  padding: 12px 14px 12px 40px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.login-field input:focus {
+  outline: none;
+  border-color: #1450a0;
+  box-shadow: 0 0 0 2px rgba(20,80,160,0.2);
+}
+
+/* ICONOS */
+.login-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #1450a0;
+}
+
+/* BOTÓN MODERNO */
+.login-button {
+  margin-top: 12px;
+  background: linear-gradient(135deg, #a01414, #3c0f0f);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(20,80,160,0.3);
+  transition: all 0.25s ease;
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(20,80,160,0.4);
+  background: linear-gradient(135deg, #3c0f0f, #a01414);
+}
+
+/* LINK */
+.login-link {
+  display: block;
+  margin-top: 16px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.login-link:hover {
+  color: #e0e7ff;
+}
+
+/* ANIMACIÓN */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.password-field {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #1450a0;
+  font-size: 1rem;
+  transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+  color: #0f1c3c;
+}
+.password-toggle {
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: #1450a0; /* azul moderno */
+  margin-left: 8px;
+}

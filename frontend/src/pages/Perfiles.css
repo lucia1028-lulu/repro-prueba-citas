@@ -1,0 +1,440 @@
+/* ==============================
+   TIPOGRAFÍA
+============================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* ==============================
+   CONTENEDOR PRINCIPAL
+============================== */
+.perfiles-container {
+  max-width: 1100px;              /* ⬅️ MÁS ANCHO */
+  margin: 20px auto 40px;
+  font-family: 'Poppins', sans-serif;
+  background-color: #ffffff;
+  padding: 25px 30px;
+  border-radius: 14px;
+  box-shadow: none;               /* ⬅️ SIN SOMBRA */
+}
+
+/* ==============================
+   TÍTULO
+============================== */
+.titulo {
+  margin-bottom: 22px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+/* ==============================
+   BUSCADOR + AGREGAR
+============================== */
+.buscador-agregar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.input-buscar {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+  background: #f8fafc;
+}
+
+.input-buscar:focus {
+  border-color: #1e3a8a;
+  box-shadow: 0 0 0 2px rgba(30,58,138,0.1);
+  outline: none;
+}
+
+/* ==============================
+   BOTONES
+============================== */
+.btn-agregar,
+.btn-editar,
+.btn-eliminar,
+.btn-estado,
+.btn-cancelar,
+.btn-guardar {
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  background: transparent;
+  border: 1px solid #1e3a8a;
+  color: #1e3a8a;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.btn-agregar:hover,
+.btn-guardar:hover {
+  background: #1e3a8a;
+  color: white;
+}
+
+.btn-editar:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: white;
+}
+
+.btn-eliminar:hover {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: white;
+}
+
+.btn-estado:hover {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: white;
+}
+
+.btn-cancelar:hover {
+  background: #6b7280;
+  border-color: #6b7280;
+  color: white;
+}
+
+/* ==============================
+   TABLA (MÁS PROTAGONISTA)
+============================== */
+.tabla-perfiles {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.tabla-perfiles th,
+.tabla-perfiles td {
+  padding: 14px 18px;          /* ⬅️ MÁS ESPACIO */
+  text-align: left;
+  font-size: 0.95rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tabla-perfiles th {
+  background-color: #1e3a8a;
+  color: white;
+  font-weight: 600;
+}
+
+.tabla-perfiles tr:hover td {
+  background-color: #eef2ff;
+}
+
+.tabla-perfiles tr.inactivo td {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* Sin datos */
+.sin-perfiles {
+  text-align: center;
+  color: #6b7280;
+  padding: 16px;
+}
+
+/* ==============================
+   MODAL
+============================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease forwards;
+  z-index: 999;
+}
+
+.modal {
+  background: white;
+  padding: 28px 32px;
+  border-radius: 16px;
+  width: 420px;
+  max-width: 92%;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+  animation: slideDown 0.3s ease forwards;
+}
+
+.modal h3 {
+  margin-bottom: 16px;
+  color: #1e3a8a;
+  font-weight: 700;
+}
+
+.modal input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.95rem;
+  background: #f8fafc;
+}
+
+.modal input:focus {
+  border-color: #1e3a8a;
+  box-shadow: 0 0 0 2px rgba(30,58,138,0.1);
+  outline: none;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ==============================
+   NOTIFICACIONES
+============================== */
+.notificacion {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  color: white;
+  font-weight: 600;
+  animation: fadeIn 0.3s ease forwards;
+  z-index: 1000;
+}
+
+.notificacion.success {
+  background: #1e3a8a;
+}
+
+.notificacion.error {
+  background: #ef4444;
+}
+
+/* ==============================
+   ANIMACIONES
+============================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ==============================
+   ACCIONES CON ICONOS
+============================== */
+.acciones {
+  display: flex;
+  gap: 12px;              /* ⬅️ separación */
+  align-items: center;
+}
+
+/* Botón base icono */
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: white;
+  transition: all 0.2s ease;
+}
+
+/* Editar */
+.btn-icon.editar {
+  background: #2563eb;
+}
+
+.btn-icon.editar:hover {
+  background: #1e40af;
+}
+
+/* Eliminar */
+.btn-icon.eliminar {
+  background: #ef4444;
+}
+
+.btn-icon.eliminar:hover {
+  background: #b91c1c;
+}
+
+/* Estado */
+.btn-icon.estado.activo {
+  background: #16a34a; /* verde */
+}
+
+.btn-icon.estado.inactivo {
+  background: #dc2626; /* rojo */
+}
+
+.btn-icon.estado:hover {
+  transform: scale(1.1);
+}
+
+/* ==============================
+   ESTADO TEXTO
+============================== */
+.estado-texto {
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+
+.estado-texto.activo {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.estado-texto.inactivo {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.modal-permisos {
+  width: 560px;
+  max-width: 95%;
+}
+.modal-header {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.modal-header h3 {
+  margin: 0;
+}
+
+.perfil-nombre {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-top: 4px;
+}
+.permisos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.permiso-card {
+  position: relative;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.permiso-card:hover {
+  border-color: #1e3a8a;
+  background: #eef2ff;
+}
+.permiso-card input {
+  display: none;
+}
+
+.check-custom {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  border: 2px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.permiso-card input:checked + .check-custom {
+  background: #1e3a8a;
+  border-color: #1e3a8a;
+}
+
+.permiso-card input:checked + .check-custom::after {
+  content: "✓";
+  color: white;
+  font-size: 0.75rem;
+}
+.permiso-texto {
+  flex: 1;
+}
+.permisos-actions {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 16px;
+}
+.tabla-perfiles th,
+.tabla-perfiles td {
+  padding: 12px 14px;       /* opcional: también reducimos padding */
+  text-align: left;
+  font-size: 0.85rem;       /* ⬅️ tamaño más pequeño */
+  border-bottom: 1px solid #e5e7eb;
+}
+.buscador-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 800px;   /* 👉 ajusta a gusto: 300px, 350px, 400px */
+
+}
+
+.icono-lupa {
+  position: absolute;
+  left: 12px;
+  font-size: 16px;
+  color: #888;
+}
+
+.input-buscar {
+  padding: 8px 12px 8px 36px; /* espacio para la lupa */
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: 0.2s;
+}
+
+.input-buscar:focus {
+  border-color: #4f46e5; /* o tu color principal */
+  box-shadow: 0 0 0 2px rgba(79,70,229,0.15);
+}
+.btn-agregar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-agregar:hover {
+  background: #4338ca;
+  transform: translateY(-1px);
+}
+
+.icono-agregar {
+  font-size: 14px;
+}

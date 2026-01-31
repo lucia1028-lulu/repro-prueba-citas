@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+.perfil-container {
+  padding: 40px;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+.perfil-card-modern {
+  background: #ffffff;
+  width: 900px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  display: flex;
+  gap: 40px;
+  padding: 40px;
+  align-items: center; /* 👈 CENTRA VERTICALMENTE */
+}
+
+
+/* FOTO */
+.perfil-foto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;   /* 👈 centra imagen y botón */
+  justify-content: center;
+}
+
+
+.perfil-foto img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #0f1c3c;
+}
+
+.btn-foto {
+  margin-top: 18px;
+  border: none;
+  background: linear-gradient(135deg, #1450a0, #0f1c3c);
+  color: white;
+  padding: 10px 22px;
+  border-radius: 30px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  box-shadow: 0 6px 14px rgba(20,80,160,0.3);
+  transition: all 0.25s ease;
+}
+
+.btn-foto:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(20,80,160,0.4);
+  background: linear-gradient(135deg, #0f1c3c, #1450a0);
+}
+.perfil-foto img {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.perfil-foto img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+
+/* INFO */
+
+.perfil-main h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #0f1c3c;
+}
+
+.badge-rol {
+  background: #e6efff;
+  color: #1450a0;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: inline-block;
+  margin: 10px 0 25px;
+}
+
+/* GRID DATOS */
+
+.perfil-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.info-box {
+  background: #f5f8ff;
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.info-box svg {
+  font-size: 1.4rem;
+  color: #1450a0;
+}
+
+.info-box small {
+  color: #777;
+  font-size: 0.75rem;
+}
+
+.info-box p {
+  margin: 0;
+  font-weight: 500;
+  color: #0f1c3c;
+}
+
+/* DESCRIPCIÓN */
+
+.perfil-descripcion {
+  margin-top: 25px;
+  background: linear-gradient(135deg, #1450a0, #0f1c3c);
+  color: white;
+  padding: 16px 20px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 6px 14px rgba(20,80,160,0.3);
+  display: inline-block;
+}
+.perfil-descripcion:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(20,80,160,0.4);
+  transition: 0.25s ease;
+}
+
+/* LOADING */
+
+.loading {
+  text-align: center;
+  margin-top: 50px;
+}
