@@ -1,64 +1,35 @@
 package com.novoa.gestioncitas.model;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "cliente")
+@Table(name = "CLIENTE")
+@Getter
+@Setter
 public class Cliente {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_cliente")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "cliente_seq")
+    @SequenceGenerator(name = "cliente_seq", sequenceName = "ISEQ$$_75791", allocationSize = 1)
+    @Column(name = "ID_CLIENTE")
     private Long idCliente;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "tipo_cliente", nullable = false)
+    @Column(name = "TIPO_CLIENTE", length = 10)
     private TipoCliente tipoCliente;
 
-    @Column(nullable = false)
-    private Boolean estado = true;
+    @Column(name = "ESTADO")
+    private Long estado;
 
-    @Column(name = "fecha_registro", updatable = false)
+    @Column(name = "FECHA_REGISTRO")
     private LocalDateTime fechaRegistro;
 
-    @PrePersist
-    protected void onCreate() {
-        this.fechaRegistro = LocalDateTime.now();
-    }
+    @OneToOne(mappedBy = "cliente", cascade = CascadeType.ALL)
+    private ClienteEmpresa clienteEmpresa;
 
-    public Cliente() {}
-
-    public Long getIdCliente() {
-        return idCliente;
-    }
-
-    public TipoCliente getTipoCliente() {
-        return tipoCliente;
-    }
-
-    public void setTipoCliente(TipoCliente tipoCliente) {
-        this.tipoCliente = tipoCliente;
-    }
-
-    public Boolean getEstado() {
-        return estado;
-    }
-
-    public void setEstado(Boolean estado) {
-        this.estado = estado;
-    }
-
-    public void setIdCliente(Long idCliente) {
-        this.idCliente = idCliente;
-    }
-
-    public LocalDateTime getFechaRegistro() {
-        return fechaRegistro;
-    }
-
-    public void setFechaRegistro(LocalDateTime fechaRegistro) {
-        this.fechaRegistro = fechaRegistro;
-    }
-    
+    @OneToOne(mappedBy = "cliente", cascade = CascadeType.ALL)
+    private ClientePersona clientePersona;
 }

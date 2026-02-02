@@ -51,7 +51,7 @@ public class UsuarioService {
 
         usuario.setPassword(passwordEncoder.encode(dto.getPassword()));
 
-        usuario.setEstado(dto.getEstado() != null ? dto.getEstado() : true);
+        usuario.setEstado(dto.getEstado() != null && dto.getEstado() ? 1L : 0L);
 
         usuario.setPersona(persona);
         usuario.setPerfil(perfil);
@@ -101,7 +101,7 @@ public class UsuarioService {
         }
 
         if (dto.getEstado() != null) {
-            usuario.setEstado(dto.getEstado());
+            usuario.setEstado(dto.getEstado() ? 1L : 0L);
         }
 
         if (dto.getIdPersona() != null) {
@@ -139,7 +139,7 @@ public class UsuarioService {
         );
     }
 
-    if (Boolean.FALSE.equals(usuario.getEstado())) {
+    if (usuario.getEstado() == null || usuario.getEstado() == 0L) {
         throw new ResponseStatusException(
                 HttpStatus.FORBIDDEN,
                 "Usuario inactivo. Contacte al administrador"
@@ -150,7 +150,7 @@ public class UsuarioService {
 }
 public Usuario cambiarEstado(Long id) {
     Usuario usuario = obtenerPorId(id);
-    usuario.setEstado(!usuario.getEstado());
+    usuario.setEstado(usuario.getEstado() == 0L ? 1L : 0L);
     return usuarioRepository.save(usuario);
 }
 public UsuarioSesionDTO loginConPermisos(String username, String password) {
@@ -168,7 +168,7 @@ public UsuarioSesionDTO loginConPermisos(String username, String password) {
         );
     }
 
-    if (Boolean.FALSE.equals(usuario.getEstado())) {
+    if (usuario.getEstado() == null || usuario.getEstado() == 0L) {
         throw new ResponseStatusException(
                 HttpStatus.FORBIDDEN,
                 "Usuario inactivo"

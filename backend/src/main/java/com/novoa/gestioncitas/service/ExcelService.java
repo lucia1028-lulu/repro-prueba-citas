@@ -79,7 +79,7 @@ public byte[] generarExcelClientes(Boolean estado, TipoCliente tipoCliente, Loca
                     });
                 }
 
-                row.createCell(6).setCellValue(c.getEstado() ? "Activo" : "Inactivo");
+                row.createCell(6).setCellValue(c.getEstado() != null && c.getEstado() == 1L ? "Activo" : "Inactivo");
                 row.createCell(7).setCellValue(c.getFechaRegistro() != null ? c.getFechaRegistro().toString() : "");
             }
 

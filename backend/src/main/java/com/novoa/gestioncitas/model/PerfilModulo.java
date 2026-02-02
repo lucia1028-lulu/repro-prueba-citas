@@ -1,34 +1,27 @@
 package com.novoa.gestioncitas.model;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
 
 @Entity
-@Table(name = "perfil_modulo")
+@Table(name = "PERFIL_MODULO")
 @IdClass(PerfilModuloId.class)
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class PerfilModulo {
 
     @Id
     @ManyToOne
-    @JoinColumn(name = "id_perfil")
+    @JoinColumn(name = "ID_PERFIL")
     private Perfil perfil;
 
     @Id
     @ManyToOne
-    @JoinColumn(name = "id_modulo")
+    @JoinColumn(name = "ID_MODULO")
     private Modulo modulo;
-
-    public PerfilModulo() {}
-
-    public PerfilModulo(Perfil perfil, Modulo modulo) {
-        this.perfil = perfil;
-        this.modulo = modulo;
-    }
-
-    public Perfil getPerfil() {
-        return perfil;
-    }
-
-    public Modulo getModulo() {
-        return modulo;
-    }
 }

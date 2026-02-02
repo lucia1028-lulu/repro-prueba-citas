@@ -1,72 +1,39 @@
 package com.novoa.gestioncitas.model;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+import lombok.ToString;
 
 @Entity
-@Table(name = "perfil")
+@Table(name = "PERFIL")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
 public class Perfil {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_perfil")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "perfil_seq")
+    @SequenceGenerator(name = "perfil_seq", sequenceName = "ISEQ$$_75787", allocationSize = 1)
+    @Column(name = "ID_PERFIL")
     private Long idPerfil;
 
-    @Column(name = "nombre_perfil", nullable = false, unique = true, length = 50)
+    @Column(name = "NOMBRE_PERFIL", nullable = false, length = 50)
     private String nombrePerfil;
 
-    @Column(length = 150)
+    @Column(name = "DESCRIPCION", length = 150)
     private String descripcion;
 
-    @Column(nullable = false)
-    private Boolean estado = true; // true = activo, false = inactivo
-
-    public Perfil() {}
+    @Column(name = "ESTADO")
+    private Long estado; // Cambié de Boolean a Long porque en Oracle es NUMBER(22)
 
     public Perfil(String nombrePerfil, String descripcion) {
         this.nombrePerfil = nombrePerfil;
         this.descripcion = descripcion;
-        this.estado = true;
-    }
-
-    public Long getIdPerfil() {
-        return idPerfil;
-    }
-
-    public void setIdPerfil(Long idPerfil) {
-        this.idPerfil = idPerfil;
-    }
-
-    public String getNombrePerfil() {
-        return nombrePerfil;
-    }
-
-    public void setNombrePerfil(String nombrePerfil) {
-        this.nombrePerfil = nombrePerfil;
-    }
-
-    public String getDescripcion() {
-        return descripcion;
-    }
-
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
-    }
-
-    public Boolean getEstado() {
-        return estado;
-    }
-
-    public void setEstado(Boolean estado) {
-        this.estado = estado;
-    }
-
-    @Override
-    public String toString() {
-        return "Perfil{" +
-                "idPerfil=" + idPerfil +
-                ", nombrePerfil='" + nombrePerfil + '\'' +
-                ", descripcion='" + descripcion + '\'' +
-                ", estado=" + estado +
-                '}';
+        this.estado = 1L; // 1 = activo, 0 = inactivo
     }
 }

@@ -1,56 +1,27 @@
 package com.novoa.gestioncitas.model;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
-@Table(name = "modulo")
+@Table(name = "MODULO")
+@Getter
+@Setter
 public class Modulo {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_modulo")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "modulo_seq")
+    @SequenceGenerator(name = "modulo_seq", sequenceName = "ISEQ$$_75799", allocationSize = 1)
+    @Column(name = "ID_MODULO")
     private Long idModulo;
 
-    @Column(name = "nombre_modulo", nullable = false, unique = true, length = 50)
+    @Column(name = "NOMBRE_MODULO", nullable = false, length = 50)
     private String nombreModulo;
 
-    @Column(length = 100)
+    @Column(name = "RUTA", length = 100)
     private String ruta;
 
-    @Column(length = 50)
+    @Column(name = "ICONO", length = 50)
     private String icono;
-
-    public Modulo() {}
-
-    public Long getIdModulo() {
-        return idModulo;
-    }
-
-    public void setIdModulo(Long idModulo) {
-        this.idModulo = idModulo;
-    }
-
-    public String getNombreModulo() {
-        return nombreModulo;
-    }
-
-    public void setNombreModulo(String nombreModulo) {
-        this.nombreModulo = nombreModulo;
-    }
-
-    public String getRuta() {
-        return ruta;
-    }
-
-    public void setRuta(String ruta) {
-        this.ruta = ruta;
-    }
-
-    public String getIcono() {
-        return icono;
-    }
-
-    public void setIcono(String icono) {
-        this.icono = icono;
-    }
 }

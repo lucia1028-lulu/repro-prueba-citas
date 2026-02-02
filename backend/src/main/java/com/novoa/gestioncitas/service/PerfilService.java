@@ -48,7 +48,8 @@ public class PerfilService {
     public Perfil cambiarEstado(Long id) {
         Perfil perfil = perfilRepo.findById(id)
                 .orElseThrow(() -> new RuntimeException("Perfil no encontrado"));
-        perfil.setEstado(!perfil.getEstado());
+        Long estadoActual = perfil.getEstado();
+        perfil.setEstado(estadoActual != null && estadoActual == 0L ? 1L : 0L);
         return perfilRepo.save(perfil);
     }
 

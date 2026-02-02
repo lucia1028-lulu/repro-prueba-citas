@@ -45,7 +45,7 @@ public class ClienteService {
 
         Cliente cliente = new Cliente();
         cliente.setTipoCliente(TipoCliente.PERSONA);
-        cliente.setEstado(true);
+        cliente.setEstado(1L); // Estado activo
         cliente = clienteRepo.save(cliente);
 
         ClientePersona cp = new ClientePersona();
@@ -67,7 +67,7 @@ public class ClienteService {
 
         Cliente cliente = new Cliente();
         cliente.setTipoCliente(TipoCliente.EMPRESA);
-        cliente.setEstado(true);
+        cliente.setEstado(1L); // Estado activo
         cliente = clienteRepo.save(cliente);
 
         ClienteEmpresa empresa = new ClienteEmpresa();
@@ -144,7 +144,7 @@ public Page<ClienteDTO> listarClientesPaginado(
         Cliente cliente = clienteRepo.findById(idCliente)
                 .orElseThrow(() -> new RuntimeException("Cliente no encontrado"));
 
-        cliente.setEstado(false);
+        cliente.setEstado(0L); // Estado inactivo
         clienteRepo.save(cliente);
     }
 
@@ -155,7 +155,7 @@ private ClienteDTO mapToDTO(Cliente cliente) {
 
     dto.setIdCliente(cliente.getIdCliente());
     dto.setTipoCliente(cliente.getTipoCliente().name());
-    dto.setEstado(cliente.getEstado());
+    dto.setEstado(cliente.getEstado() != null && cliente.getEstado() == 1L);
     dto.setFechaRegistro(cliente.getFechaRegistro());
 
 

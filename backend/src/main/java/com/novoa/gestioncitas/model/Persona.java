@@ -1,78 +1,33 @@
 package com.novoa.gestioncitas.model;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
-@Table(name = "persona")
+@Table(name = "PERSONA")
+@Getter
+@Setter
 public class Persona {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_persona")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "persona_seq")
+    @SequenceGenerator(name = "persona_seq", sequenceName = "ISEQ$$_75796", allocationSize = 1)
+    @Column(name = "ID_PERSONA")
     private Long idPersona;
 
-    @Column(nullable = false, length = 80)
+    @Column(name = "NOMBRE", nullable = false, length = 80)
     private String nombre;
 
-    @Column(nullable = false, length = 120)
+    @Column(name = "APELLIDOS", nullable = false, length = 120)
     private String apellidos;
 
-    @Column(nullable = false, length = 15, unique = true)
+    @Column(name = "DNI", nullable = false, length = 15)
     private String dni;
 
-    @Column(length = 20)
+    @Column(name = "TELEFONO", length = 20)
     private String telefono;
 
-    @Column(nullable = false, length = 120, unique = true)
+    @Column(name = "CORREO", nullable = false, length = 120)
     private String correo;
-
-    public Persona() {}
-
-    public Long getIdPersona() {
-        return idPersona;
-    }
-
-    public void setIdPersona(Long idPersona) {
-        this.idPersona = idPersona;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
-    public String getApellidos() {
-        return apellidos;
-    }
-
-    public void setApellidos(String apellidos) {
-        this.apellidos = apellidos;
-    }
-
-    public String getDni() {
-        return dni;
-    }
-
-    public void setDni(String dni) {
-        this.dni = dni;
-    }
-
-    public String getTelefono() {
-        return telefono;
-    }
-
-    public void setTelefono(String telefono) {
-        this.telefono = telefono;
-    }
-
-    public String getCorreo() {
-        return correo;
-    }
-
-    public void setCorreo(String correo) {
-        this.correo = correo;
-    }
 }
